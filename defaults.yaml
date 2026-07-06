@@ -1,0 +1,7 @@
+# Repo-wide defaults. Any content YAML can override these per-file by simply
+# setting the same key under its own `meta:` block -- these only fill in
+# what's missing, so this repo is "Pi Course branded out of the box" but
+# fully reusable for anyone else's course/tutoring brand.
+program: "Pi Course"
+instructor: "Levent Kaan Oğuz"
+logo: "assets/pi_logo.png"

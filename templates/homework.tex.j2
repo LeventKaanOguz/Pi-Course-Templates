@@ -9,9 +9,17 @@
 \pchheader{\VAR{meta.title}}{\VAR{meta.subtitle}}{Instructor: \VAR{meta.instructor} \ $\vert$ \ \VAR{meta.program} \ $\vert$ \ \VAR{meta.course}}
 
 \noindent
+\BLOCK{ if meta.id_label }
+\begin{tabularx}{\textwidth}{@{}X X X@{}}
+\textbf{Name:} \makebox[3.2cm]{\hrulefill} & \textbf{\VAR{meta.id_label}:} \makebox[2.8cm]{\hrulefill} & \textbf{Date:} \makebox[2.6cm]{\hrulefill} \\[10pt]
+\end{tabularx}
+\BLOCK{ else }
 \begin{tabularx}{\textwidth}{@{}X X@{}}
 \textbf{Name:} \makebox[4.5cm]{\hrulefill} & \textbf{Date:} \makebox[3.5cm]{\hrulefill} \\[10pt]
-\textbf{Estimated time:} \VAR{meta.estimated_time} & \textbf{Total:} \VAR{total_points} points\BLOCK{ if has_ungraded } (+ ungraded bonus)\BLOCK{ endif } \\
+\end{tabularx}
+\BLOCK{ endif }
+\begin{tabularx}{\textwidth}{@{}X X@{}}
+\textbf{\VAR{meta.time_label}:} \VAR{meta.estimated_time} & \textbf{Total:} \VAR{total_points} points\BLOCK{ if has_ungraded } (+ ungraded bonus)\BLOCK{ endif } \\
 \end{tabularx}
 
 \vspace{6pt}

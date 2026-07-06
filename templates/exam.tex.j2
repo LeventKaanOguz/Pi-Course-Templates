@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\input{picourse_style.tex}
+\BLOCK{ import "macros.tex.j2" as M }
+
+\newcommand{\foottext}{\VAR{meta.program} \ $\bullet$ \ \VAR{meta.course} \ $\bullet$ \ \VAR{meta.footer_label} \ $\bullet$ \ Page \thepage\ of \pageref{LastPage}}
+
+\begin{document}
+
+\pchheader{\VAR{meta.title}}{\VAR{meta.subtitle}}{Instructor: \VAR{meta.instructor} \ $\vert$ \ \VAR{meta.program} \ $\vert$ \ \VAR{meta.course}}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}X X X@{}}
+\textbf{Name:} \makebox[3.2cm]{\hrulefill} & \textbf{\VAR{meta.id_label}:} \makebox[2.8cm]{\hrulefill} & \textbf{Date:} \makebox[2.6cm]{\hrulefill} \\[10pt]
+\end{tabularx}
+\begin{tabularx}{\textwidth}{@{}X X@{}}
+\textbf{\VAR{meta.time_label}:} \VAR{meta.estimated_time} & \textbf{Total:} \VAR{total_points} points\BLOCK{ if has_ungraded } (+ ungraded bonus)\BLOCK{ endif } \\
+\end{tabularx}
+
+\vspace{6pt}
+
+\begin{tcolorbox}[colback=lightband, colframe=piblue, boxrule=0.8pt, arc=2pt, left=9pt,right=9pt,top=6pt,bottom=6pt]
+\small
+\VAR{meta.instructions}
+\end{tcolorbox}
+
+\begin{center}
+\small
+\begin{tabular}{@{}l l c c@{}}
+\rowcolor{piblue}
+\textcolor{white}{\textbf{Section}} & \textcolor{white}{\textbf{Topic}} & \textcolor{white}{\textbf{Max Points}} & \textcolor{white}{\textbf{Score}} \\
+\BLOCK{ for s in sections }
+\BLOCK{ if loop.index is even }\rowcolor{lightband}
+\BLOCK{ endif }\VAR{s.id} & \VAR{s.title} & \BLOCK{ if s.graded|default(true) }\VAR{s.subtotal}\BLOCK{ else }\textit{---}\BLOCK{ endif } & \BLOCK{ if s.graded|default(true) }\makebox[1.5cm]{}\BLOCK{ else }\textit{---}\BLOCK{ endif } \\
+\BLOCK{ endfor }
+\textbf{Total} & & \textbf{\VAR{total_points}} & \makebox[1.5cm]{} \\
+\end{tabular}
+\end{center}
+
+\BLOCK{ for s in sections }
+\pchsection{Section \VAR{s.id} --- \VAR{s.title} \hfill \normalsize (\VAR{s.points_label})}
+
+\VAR{ M.section_disclaimer(s) }
+
+\BLOCK{ if s.type == "truefalse" }
+\VAR{ M.render_tf_homework(s) }
+\BLOCK{ else }
+\BLOCK{ for q in s.questions }
+\VAR{ M.render_question(q, false) }
+\BLOCK{ endfor }
+\BLOCK{ endif }
+
+\BLOCK{ if s.pagebreak_after|default(false) }
+\clearpage
+\BLOCK{ endif }
+\BLOCK{ endfor }
+
+\BLOCK{ if meta.formula_sheet is defined and meta.formula_sheet }
+\clearpage
+\pchsection{Formula Sheet}
+\VAR{meta.formula_sheet}
+\BLOCK{ endif }
+
+\end{document}

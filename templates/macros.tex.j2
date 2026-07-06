@@ -3,6 +3,28 @@
 \BLOCK{ if q.body is defined and q.body }
 \VAR{q.body}
 \BLOCK{ endif }
+\BLOCK{ if q.qtype is defined and q.qtype == "mcq" }
+\begin{enumerate}[label=(\Alph*)]
+\BLOCK{ for opt in q.options }
+\item \VAR{opt}
+\BLOCK{ endfor }
+\end{enumerate}
+\BLOCK{ if q.hint is defined and q.hint and not show_solution }
+\begin{hintbox}
+\VAR{q.hint}
+\end{hintbox}
+\BLOCK{ endif }
+\BLOCK{ if show_solution }
+\begin{solbox}
+\BLOCK{ if q.correct is defined and q.correct }\textbf{Correct answer: (\VAR{q.correct}).}\BLOCK{ endif } \BLOCK{ if q.solution is defined and q.solution }\VAR{q.solution}\BLOCK{ endif }
+\end{solbox}
+\BLOCK{ endif }
+\BLOCK{ if show_solution and q.grading is defined and q.grading }
+\begin{gradebox}
+\VAR{q.grading}
+\end{gradebox}
+\BLOCK{ endif }
+\BLOCK{ else }
 \BLOCK{ if q.parts is defined and q.parts }
 \begin{enumerate}[label=(\alph*)]
 \BLOCK{ for p in q.parts }
@@ -24,6 +46,7 @@
 \begin{gradebox}
 \VAR{q.grading}
 \end{gradebox}
+\BLOCK{ endif }
 \BLOCK{ endif }
 \BLOCK{ endmacro }
 

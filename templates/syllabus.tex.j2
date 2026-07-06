@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\input{picourse_style.tex}
+
+\newcommand{\foottext}{\VAR{meta.program} \ $\bullet$ \ \VAR{meta.footer_label} \ $\bullet$ \ Page \thepage\ of \pageref{LastPage}}
+
+\begin{document}
+
+\pchheader{\VAR{meta.title}}{\VAR{meta.subtitle}}{}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}X X X@{}}
+\textbf{Instructor:} \VAR{meta.instructor} & \textbf{Course:} \VAR{meta.course} & \textbf{Format:} \VAR{meta.format_label} \\
+\end{tabularx}
+
+\vspace{8pt}
+\noindent \VAR{meta.intro}
+
+\pchbar{Program at a Glance}
+
+\begin{center}
+\small
+\begin{tabular}{@{} c p{9.2cm} c l @{}}
+\rowcolor{piblue}
+\textcolor{white}{\textbf{\#}} & \textcolor{white}{\textbf{Session}} & \textcolor{white}{\textbf{Hours}} & \textcolor{white}{\textbf{Status}} \\
+\BLOCK{ for row in table_rows }
+\BLOCK{ if row.kind == "total" }
+\hline
+\textbf{} & \textbf{\VAR{row.label}} & \textbf{\VAR{row.hours|fmt_hours}} & \\
+\BLOCK{ else }
+\BLOCK{ if loop.index is even }\rowcolor{lightband}
+\BLOCK{ endif }\BLOCK{ if row.kind == "session" }\VAR{row.number} & \VAR{row.title} & \VAR{row.hours|fmt_hours} & \BLOCK{ if row.status }{\color{pigreen}\textbf{\VAR{row.status}}}\BLOCK{ endif } \\
+\BLOCK{ else }& \textit{\VAR{row.label}} & \textbf{\VAR{row.hours|fmt_hours}} & \\
+\BLOCK{ endif }
+\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{tabular}
+\end{center}
+
+\BLOCK{ if meta.transition_note is defined and meta.transition_note }
+\vspace{4pt}
+\noindent \VAR{meta.transition_note}
+\BLOCK{ endif }
+
+\clearpage
+\pchbar{Session Details}
+
+\BLOCK{ for row in table_rows }
+\BLOCK{ if row.kind == "session" }
+\sessionhead{\VAR{row.number_padded}}{\VAR{row.title}}{\VAR{row.detail_label}}
+\VAR{row.description}
+\BLOCK{ endif }
+\BLOCK{ endfor }
+
+\clearpage
+\pchbar{\VAR{meta.closing_title|default("The Goal")}}
+\VAR{meta.closing_text}
+
+\vspace{10pt}
+\begin{flushright}
+\textit{--- \VAR{meta.sign_off}}
+\end{flushright}
+
+\end{document}

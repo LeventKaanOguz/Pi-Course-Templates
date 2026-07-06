@@ -1,0 +1,145 @@
+doctype: syllabus
+
+meta:
+  # program / instructor fall back to defaults.yaml (Pi Course / Levent Kaan Oğuz) if omitted
+  course: "Vibrations and Waves, KU Leuven"
+  title: "Vibrations and Waves"
+  subtitle: "Exam Preparation Program"
+  format_label: "14 sessions"
+  footer_label: "Vibrations and Waves Exam Prep"
+  intro: |
+    This program is built around one goal: a confident, secure pass on the Vibrations and Waves
+    final. Every topic below is covered, and every session is scheduled with that goal in mind ---
+    a few sessions get extra time and additional worked problems because those topics carry the
+    most weight in past exams, while more conceptual topics are covered efficiently so we can spend
+    time where it matters most. The last part of the program is fully dedicated to working through
+    real past exams, so the final sessions feel as close to the real thing as possible.
+  transition_note: |
+    Session 1 is already complete. From here, sessions run one topic at a time so each idea gets its
+    own space before moving to the next.
+  closing_title: "The Goal"
+  closing_text: |
+    This program covers everything needed for the exam, with the time and repetition weighted
+    toward the topics that matter most for scoring a secure pass. By the end of Session 14, the aim
+    is simple: walk into the exam having already seen problems just like it, more than once, and
+    know exactly how to approach them.
+  sign_off: "Levent Kaan Oğuz"
+  group_labels:
+    topics: "Topic sessions total"
+    practice: "Exam practice total"
+
+sessions:
+  - number: 1
+    title: "Simple Harmonic Motion \\& Energy"
+    hours: 2.5
+    status: "Completed"
+    description: |
+      The equation of motion for a mass-spring system, $x(t)=A\cos(\omega t+\phi)$, and how to read
+      amplitude, angular frequency, and phase from a description of the motion. Then kinetic and
+      potential energy as functions of time and position, and the constant-total-energy result
+      $E=\tfrac12kA^2$.
+
+  - number: 2
+    title: "The Simple Pendulum"
+    hours: 1
+    description: |
+      Small-angle approximation, the pendulum's equation of motion, and its period
+      $T=2\pi\sqrt{L/g}$. Since this builds directly on Session 1, it moves quickly --- the goal is
+      recognizing a pendulum problem for what it is, not learning a new method from scratch.
+
+  - number: 3
+    title: "Damped Oscillations"
+    hours: 2.5
+    description: |
+      Adding a damping term to the equation of motion, and the three regimes it produces: under-,
+      over-, and critically damped. This session includes extended problem-solving time, since
+      amplitude-decay questions (``what fraction of the amplitude remains after $N$ cycles'') are a
+      regular and reliable source of exam points once the method is familiar.
+
+  - number: 4
+    title: "Forced Oscillations \\& Resonance"
+    hours: 2.5
+    description: |
+      Driven damped oscillators, steady-state amplitude and phase lag, and resonance. Also includes
+      extended practice time, with a first look at problems that combine an oscillating object with
+      a sound source --- a pattern that comes back in Session 9.
+
+  - number: 5
+    title: "Deriving the Wave Equation"
+    hours: 2
+    description: |
+      The wave equation for a stretched string, wave speed $v=\sqrt{T/\mu}$, and reading off speed,
+      wavelength, frequency, and direction directly from a wave function $y(x,t)=A\sin(kx\pm\omega t)$.
+
+  - number: 6
+    title: "Standing Waves \\& Boundary Conditions"
+    hours: 1.5
+    description: |
+      How fixed and free boundary conditions restrict which wavelengths are allowed, and the
+      resulting harmonic patterns on a string.
+
+  - number: 7
+    title: "Sound: Speed, Intensity \\& Decibels"
+    hours: 2.5
+    description: |
+      Speed of sound in a gas, wave intensity, and the decibel scale. This session also includes
+      extended practice time --- multi-source intensity problems are one of the most consistently
+      tested question types in this course, and they reward careful, methodical setup.
+
+      The one thing worth being extra careful with here: intensity adds directly, but decibels do
+      not. We spend real time making sure that distinction is second nature.
+
+  - number: 8
+    title: "Sources of Sound --- Strings \\& Air Columns"
+    hours: 1
+    description: |
+      Harmonics on a vibrating string compared with open and closed air columns, building directly
+      on the boundary conditions from Session 6.
+
+  - number: 9
+    title: "The Doppler Effect"
+    hours: 2.5
+    description: |
+      All three Doppler cases --- moving source, moving observer, both moving --- with extended
+      practice time, including the oscillation-and-sound combination problems previewed in Session 4.
+
+  - number: 10
+    title: "Reflection, Refraction \\& Optics"
+    hours: 1.5
+    description: |
+      Snell's law, total internal reflection, and rainbow formation. These tend to appear as short
+      explanation questions rather than long calculations, so the focus is on being able to describe
+      the physics clearly and concisely.
+
+  - number: 11
+    title: "Interference --- Young's Double Slit"
+    hours: 1.5
+    description: |
+      What the double-slit experiment demonstrates, and the path-difference condition for
+      constructive and destructive interference.
+
+  - number: 12
+    title: "Electromagnetic Waves, Diffraction \\& Polarization"
+    hours: 1.5
+    description: |
+      The essential ideas behind Maxwell's equations and electromagnetic waves, together with the
+      core concepts of diffraction and polarization --- covered at the level these topics are
+      actually tested at in past exams.
+
+  - number: 13
+    title: "Exam Practice A --- 4 Past Exams"
+    hours: 3
+    group: practice
+    description: |
+      Four complete past exams, worked through under realistic conditions with guidance where
+      needed. The focus is applying everything from the sessions above in the format the real exam
+      actually uses.
+
+  - number: 14
+    title: "Exam Practice B --- 3 Past Exams"
+    hours: 3
+    group: practice
+    description: |
+      Three more past exams to close out the program, chosen to cover a different mix of question
+      styles than Exam Practice A, so the final impression going into the real exam is as broad and
+      realistic as possible.

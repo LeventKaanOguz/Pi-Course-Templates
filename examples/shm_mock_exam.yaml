@@ -1,0 +1,240 @@
+doctype: exam
+
+meta:
+  # program / instructor fall back to defaults.yaml (Pi Course / Levent Kaan Oğuz) if omitted
+  course: "Vibrations and Waves"
+  title: "Mock Exam 1 --- Oscillations"
+  subtitle: "Covers Sessions 1--4: SHM \\& Energy, The Pendulum, Damped Oscillations, Forced Oscillations \\& Resonance"
+  estimated_time: "2 hours"
+  footer_label: "Mock Exam 1"
+  instructions: |
+    \textbf{Instructions.} Closed book, closed notes, except the one-page formula sheet attached at
+    the end of this exam. A non-graphing calculator is allowed. Show all work for full credit ---
+    a correct final answer with no derivation shown may receive partial credit at most. Keep at
+    least 3 significant figures in numerical answers. Budget your time using the point values:
+    roughly one minute per point is a reasonable pace.
+  solutions_note: |
+    \textbf{How to use this key.} Full solutions are given for every graded problem, followed by a
+    \textbf{Grading Breakdown} box. Award the listed points for correct \emph{method}, even if a
+    downstream numerical slip carries an error forward consistently ("follow-through" credit) ---
+    only dock the specific step where the actual mistake occurs. The ungraded bonus question is
+    provided with a discussion answer for completeness only.
+  formula_sheet: |
+    \textbf{Simple Harmonic Motion.} \quad $x(t)=A\cos(\omega t+\phi)$ \quad $\omega=\sqrt{k/m}$
+    \quad $v(t)=-A\omega\sin(\omega t+\phi)$ \quad $a(t)=-\omega^2x(t)$ \quad $E=\tfrac12kA^2$
+    \quad $A=\sqrt{x_0^2+(v_0/\omega)^2}$ \quad $\tan\phi=-v_0/(\omega x_0)$
+
+    \vspace{6pt}
+    \textbf{Simple Pendulum.} \quad $T=2\pi\sqrt{L/g}$
+
+    \vspace{6pt}
+    \textbf{Damped Oscillations} ($\ddot x+2\gamma\dot x+\omega_0^2x=0$). \quad
+    Characteristic roots: $\lambda=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$ \quad
+    Underdamped ($\gamma<\omega_0$): $x(t)=Ae^{-\gamma t}\cos(\omega_dt+\phi)$,
+    $\omega_d=\sqrt{\omega_0^2-\gamma^2}$ \quad Critical: $\gamma=\omega_0$ \quad
+    Overdamped: $\gamma>\omega_0$
+
+    \vspace{6pt}
+    \textbf{Forced Oscillations} ($\ddot x+2\gamma\dot x+\omega_0^2x=\tfrac{F_0}{m}\cos\omega t$).
+    \quad Steady state: $A(\omega)=\dfrac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+(2\gamma\omega)^2}}$
+    \quad $\tan\delta=\dfrac{2\gamma\omega}{\omega_0^2-\omega^2}$ \quad
+    $\omega_{res}=\sqrt{\omega_0^2-2\gamma^2}$ \quad $Q=\dfrac{\omega_0}{2\gamma}$
+
+sections:
+
+  - id: A
+    title: "True / False"
+    type: truefalse
+    points_each: 2
+    intro: "Circle \\textbf{T} or \\textbf{F}. No justification required for this section."
+    questions:
+      - id: A1
+        text: "For an underdamped oscillator, the damped angular frequency $\\omega_d$ is always \\emph{greater} than the natural frequency $\\omega_0$."
+        answer: false
+        why: "$\\omega_d=\\sqrt{\\omega_0^2-\\gamma^2} \\le \\omega_0$ always --- damping can only lower the oscillation frequency, never raise it."
+      - id: A2
+        text: "The period of a simple pendulum is independent of its amplitude, provided the small-angle approximation holds."
+        answer: true
+        why: "$T=2\\pi\\sqrt{L/g}$ contains no amplitude dependence in the small-angle regime."
+      - id: A3
+        text: "For a lightly damped oscillator driven exactly at its natural frequency $\\omega_0$, the phase lag between the driving force and the response is exactly $\\pi/2$."
+        answer: true
+        why: "$\\tan\\delta=2\\gamma\\omega/(\\omega_0^2-\\omega^2)$ has a zero denominator at $\\omega=\\omega_0$, so $\\delta=\\pi/2$."
+      - id: A4
+        text: "In the critically damped case, the mass oscillates back and forth through equilibrium multiple times before coming to rest."
+        answer: false
+        why: "Critical damping ($x(t)=(C_1+C_2t)e^{-\\gamma t}$) crosses equilibrium at most once --- it never oscillates repeatedly."
+      - id: A5
+        text: "Doubling the mass on a spring, while keeping $k$ fixed, decreases the natural angular frequency $\\omega_0$."
+        answer: true
+        why: "$\\omega_0=\\sqrt{k/m}$ --- increasing $m$ with $k$ fixed lowers $\\omega_0$."
+
+  - id: B
+    title: "Multiple Choice"
+    questions:
+      - id: B1
+        title: "Scaling the Spring Constant"
+        qtype: mcq
+        points: 5
+        body: "A mass--spring system has its spring constant $k$ quadrupled while the mass $m$ stays the same. By what factor does the period change?"
+        options:
+          - "It doubles"
+          - "It stays the same"
+          - "It is halved"
+          - "It is quartered"
+        correct: "C"
+        solution: "$T=2\\pi\\sqrt{m/k}$, so $T\\propto1/\\sqrt{k}$. Quadrupling $k$ scales $T$ by $1/\\sqrt4=1/2$ --- the period is halved."
+        grading: "5 pts for the correct letter; 3 pts partial credit if the correct scaling relation $T\\propto1/\\sqrt k$ is shown but the final letter is wrong."
+
+      - id: B2
+        title: "Pendulum at Lower Gravity"
+        qtype: mcq
+        points: 5
+        body: "A pendulum clock, accurate at sea level, is taken to a location with slightly lower gravitational acceleration $g$. How will the clock behave?"
+        options:
+          - "It will run fast"
+          - "It will run slow"
+          - "No change"
+          - "It depends on the mass of the bob"
+        correct: "B"
+        solution: "$T=2\\pi\\sqrt{L/g}$: lower $g$ means longer $T$, so each swing takes longer than intended --- the clock runs slow."
+        grading: "5 pts for the correct letter with the direction reasoned from $T=2\\pi\\sqrt{L/g}$."
+
+      - id: B3
+        title: "Far-Below-Resonance Driving"
+        qtype: mcq
+        points: 5
+        body: "For a lightly damped oscillator driven far \\emph{below} its natural frequency ($\\omega\\ll\\omega_0$), the steady-state amplitude approaches..."
+        options:
+          - "Zero"
+          - "$F_0/(m\\omega_0^2)$, i.e.\\ the static displacement $F_0/k$"
+          - "Infinity"
+          - "$F_0/(2m\\gamma\\omega_0)$"
+        correct: "B"
+        solution: "As $\\omega\\to0$: $A(\\omega)\\to (F_0/m)/\\omega_0^2 = F_0/(m\\omega_0^2)=F_0/k$ --- the oscillator just quasi-statically follows the slowly-varying force."
+        grading: "5 pts for the correct letter; 3 pts if the limiting behavior of $A(\\omega)$ is set up correctly but the algebra is not finished."
+
+  - id: C
+    title: "SHM \\& Pendulum --- Derivation and Numerics"
+    questions:
+      - id: C1
+        title: "General Initial-Value Problem"
+        points: 15
+        body: "A $0.60$ kg mass on a spring ($k=150$ N/m) is pulled $8.0$ cm from equilibrium and given an initial velocity of $+0.50$ m/s (i.e.\\ moving \\emph{away} from equilibrium, same direction as the displacement)."
+        parts:
+          - "Find $\\omega$."
+          - "Find the amplitude $A$ and phase constant $\\phi$."
+          - "Find the maximum speed reached during the motion."
+        solution: |
+          $\omega=\sqrt{150/0.60}=\boxed{15.8\text{ rad/s}}$.\\
+          $A=\sqrt{x_0^2+(v_0/\omega)^2}=\sqrt{0.08^2+0.0316^2}=\boxed{0.0860\text{ m}}$.
+          $\tan\phi=-v_0/(\omega x_0)=-0.395$; since $x_0>0$ and $v_0>0$ we need $\cos\phi>0,\sin\phi<0$
+          (fourth quadrant), giving $\boxed{\phi=-21.6^\circ=-0.376\text{ rad}}$.\\
+          $v_{max}=A\omega=\boxed{1.36\text{ m/s}}$.
+        grading: |
+          \textbf{(a) 3 pts. (b) 8 pts:} 4 pts correct $A$; 4 pts correct $\phi$ \emph{with} correct
+          quadrant reasoning (2 pts if the magnitude of $\phi$ is right but the sign/quadrant is not
+          justified). \textbf{(c) 4 pts.}
+
+      - id: C2
+        title: "Pendulum Length from Period"
+        points: 15
+        body: "A simple pendulum of length $L_1=1.20$ m is released from a small angle."
+        parts:
+          - "Find its period $T_1$."
+          - "Derive, in general, how the length of a pendulum must scale to halve its period."
+          - "Using your result, find the length $L_2$ that gives a pendulum with half the period of part (a)."
+        solution: |
+          $T_1=2\pi\sqrt{L_1/g}=\boxed{2.20\text{ s}}$.\\
+          Since $T\propto\sqrt L$, halving $T$ requires $L\to L/4$ (because $(\tfrac12)^2=\tfrac14$).\\
+          $L_2=L_1/4=\boxed{0.300\text{ m}}$ (checks out exactly against $T_2=2\pi\sqrt{L_2/g}=1.10$ s).
+        grading: |
+          \textbf{(a) 4 pts. (b) 7 pts:} full credit requires showing $T\propto\sqrt L$ and correctly
+          inverting the scaling (not just asserting the answer). \textbf{(c) 4 pts.}
+
+  - id: D
+    title: "Damped \\& Forced Oscillations --- Derivation and Numerics"
+    questions:
+      - id: D1
+        title: "Amplitude Decay in an Underdamped System"
+        points: 15
+        body: "A damped oscillator has natural frequency $\\omega_0=10.0$ rad/s and damping rate $\\gamma=1.0$ rad/s (in $\\ddot x+2\\gamma\\dot x+\\omega_0^2x=0$)."
+        parts:
+          - "Determine whether the system is under-, over-, or critically damped, and justify briefly."
+          - "Find the damped angular frequency $\\omega_d$."
+          - "If the amplitude at $t=0$ is $5.0$ cm, find the amplitude after 3 full damped oscillation periods."
+        solution: |
+          \textbf{(a)} $\gamma=1.0<\omega_0=10.0 \Rightarrow$ \boxed{\text{underdamped}} (complex
+          characteristic roots).\\
+          \textbf{(b)} $\omega_d=\sqrt{\omega_0^2-\gamma^2}=\sqrt{99}=\boxed{9.95\text{ rad/s}}$.\\
+          \textbf{(c)} $T_d=2\pi/\omega_d=0.631$ s, so 3 periods take $t=1.894$ s.
+          $A(t)=A_0e^{-\gamma t}=5.0\,e^{-1.894}=\boxed{0.752\text{ cm}}$.
+        grading: |
+          \textbf{(a) 4 pts:} must reference the characteristic-equation criterion, not just state
+          the answer. \textbf{(b) 4 pts. (c) 7 pts:} 3 pts for $T_d$/$t$, 4 pts for the correct
+          numeric amplitude.
+
+      - id: D2
+        title: "Steady-State Driven Response"
+        points: 15
+        body: "The same system as D1 ($\\omega_0=10.0$ rad/s, $\\gamma=1.0$ rad/s) is now driven by a force $F_0\\cos(\\omega t)$ with $F_0/m=2.0$ m/s$^2$, at driving frequency $\\omega=8.0$ rad/s."
+        parts:
+          - "Find the steady-state amplitude $A(\\omega)$."
+          - "Find the phase lag $\\delta$."
+          - "Without computing the exact resonance amplitude, is $\\omega=8.0$ rad/s closer to or farther from resonance than driving at $\\omega=10.0$ rad/s would be? Explain briefly."
+        solution: |
+          \textbf{(a)} $(\omega_0^2-\omega^2)=36$, $(2\gamma\omega)=16$,
+          denominator $=\sqrt{36^2+16^2}=39.4$. $A=2.0/39.4=\boxed{5.08\text{ cm}}$.\\
+          \textbf{(b)} $\tan\delta=16/36=0.444 \Rightarrow \boxed{\delta=24.0^\circ=0.418\text{ rad}}$.\\
+          \textbf{(c)} For light damping, $\omega_{res}=\sqrt{\omega_0^2-2\gamma^2}=9.90$ rad/s, very
+          close to $\omega_0$. Driving at $\omega=8.0$ rad/s is farther from $\omega_{res}\approx9.90$
+          rad/s than driving at $\omega=10.0$ rad/s would be, so the amplitude here is well below the
+          peak resonance amplitude.
+        grading: |
+          \textbf{(a) 6 pts. (b) 5 pts. (c) 4 pts:} full credit requires citing $\omega_{res}\approx
+          \omega_0$ for light damping, not just a qualitative guess.
+
+      - id: D3
+        title: "The Critical Damping Boundary"
+        points: 15
+        body: "Starting from the damped equation of motion $\\ddot x+2\\gamma\\dot x+\\omega_0^2x=0$:"
+        parts:
+          - "Using the ansatz $x(t)=e^{\\lambda t}$, derive the characteristic equation and solve for its roots."
+          - "Explain, directly from the nature of these roots, why $\\gamma=\\omega_0$ marks the exact boundary between oscillatory and non-oscillatory motion."
+        solution: |
+          \textbf{(a)} Substituting gives $\lambda^2+2\gamma\lambda+\omega_0^2=0 \Rightarrow
+          \boxed{\lambda=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}}$.\\
+          \textbf{(b)} If $\gamma<\omega_0$, the discriminant $\gamma^2-\omega_0^2<0$, giving complex
+          roots $\Rightarrow$ oscillatory decay (underdamped). If $\gamma>\omega_0$, the discriminant
+          is positive, giving two distinct real (negative) roots $\Rightarrow$ pure exponential decay,
+          no oscillation (overdamped). The boundary $\gamma=\omega_0$ is exactly where the
+          discriminant is zero, giving a repeated real root --- the fastest possible non-oscillatory
+          return to equilibrium (critical damping).
+        grading: |
+          \textbf{(a) 6 pts. (b) 9 pts:} 4 pts for correctly connecting complex roots to oscillation,
+          4 pts for connecting real roots to non-oscillatory decay, 1 pt for identifying the repeated
+          root at $\gamma=\omega_0$ as the boundary case.
+
+  - id: E
+    title: "Bonus"
+    graded: false
+    disclaimer: |
+      The question below goes beyond this course's material (real springs aren't perfectly linear,
+      and this touches on nonlinear differential equations). It carries \textbf{no points} and will
+      not affect your grade --- attempt it only if you have time left and are curious.
+    questions:
+      - id: E1
+        title: "The Stiffening Spring"
+        body: "Real springs aren't perfectly Hookean at large stretch --- suppose instead the restoring force is $F=-kx-\\varepsilon x^3$ for a small $\\varepsilon>0$ (a \"stiffening\" spring that pushes back harder than linear at large displacement)."
+        parts:
+          - "Without solving anything: would you expect the period of oscillation to now depend on amplitude, unlike ideal SHM? Why?"
+          - "Purely qualitatively, would larger-amplitude oscillations have a longer or shorter period than small-amplitude ones?"
+        solution: |
+          \textbf{(a)} Yes --- unlike ideal SHM, the restoring force is no longer strictly
+          proportional to $x$, so the equation of motion is nonlinear and the clean
+          amplitude-independent result $T=2\pi\sqrt{m/k}$ no longer holds exactly; the period should
+          now depend on amplitude.\\
+          \textbf{(b)} Shorter. At larger $x$, the $-\varepsilon x^3$ term adds extra restoring force
+          on top of $-kx$, so the mass gets pulled back toward equilibrium more strongly at large
+          amplitude than a pure linear spring would --- effectively a stiffer spring at large
+          stretch, which pulls the mass back faster and shortens the period.

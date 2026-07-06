@@ -21,6 +21,7 @@
 \definecolor{funtext}{RGB}{140,30,32}
 \definecolor{solbg}{RGB}{237,244,255}
 \definecolor{gradebg}{RGB}{240,240,240}
+\definecolor{pigreen}{RGB}{43,140,90}
 
 \color{darktext}
 
@@ -79,8 +80,23 @@
   \noindent\colorbox{piblue}{\parbox{\dimexpr\textwidth-16pt}{\vspace{4pt}\color{white}\Large\bfseries\ #1 \vspace{4pt}}}\\[8pt]
 }
 
+% ============ Bar-style heading (lighter-weight than a full banner) ============
+\newcommand{\pchbar}[1]{%
+  \needspace{3\baselineskip}
+  \vspace{12pt}\noindent{\color{piblue}\rule[-0.25em]{3.2pt}{1.2em}}\ \ {\Large\bfseries\color{piblue} #1}\\[8pt]
+}
+
+% ============ Session heading (syllabus): number + title, right-hand label ============
+\newcommand{\sessionhead}[3]{%
+  \needspace{3\baselineskip}
+  \vspace{9pt}\noindent{\bfseries\color{piblue}\large #1\quad #2}\hfill{\bfseries\color{darktext} #3}\\[3pt]
+  \noindent{\color{gray999}\rule{\textwidth}{0.5pt}}\\[5pt]
+  \color{darktext}%
+}
+
 % ============ Question numbering with point tag ============
 \newcommand{\qhead}[2]{%
+  \needspace{5\baselineskip}
   \vspace{6pt}\noindent{\large\bfseries\color{piblue} #1}\hfill\colorbox{gradebg}{\bfseries\ #2\ }\\[3pt]
 }
 
@@ -127,3 +143,8 @@
 
 \setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=2pt}
 \setlist[enumerate]{leftmargin=1.6em, itemsep=3pt, topsep=2pt}
+
+% ============ Discourage stranding a line or two alone at a page break ============
+\clubpenalty=10000
+\widowpenalty=10000
+\interlinepenalty=100
