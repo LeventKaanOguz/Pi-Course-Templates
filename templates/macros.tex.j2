@@ -1,0 +1,63 @@
+\BLOCK{ macro render_question(q, show_solution) }
+\qhead{\VAR{q.id}. \VAR{q.title}}{\BLOCK{ if q.points is defined and q.points is not none }[\VAR{q.points} points]\BLOCK{ else }[not graded]\BLOCK{ endif }}
+\BLOCK{ if q.body is defined and q.body }
+\VAR{q.body}
+\BLOCK{ endif }
+\BLOCK{ if q.parts is defined and q.parts }
+\begin{enumerate}[label=(\alph*)]
+\BLOCK{ for p in q.parts }
+\item \VAR{p}
+\BLOCK{ endfor }
+\end{enumerate}
+\BLOCK{ endif }
+\BLOCK{ if q.hint is defined and q.hint and not show_solution }
+\begin{hintbox}
+\VAR{q.hint}
+\end{hintbox}
+\BLOCK{ endif }
+\BLOCK{ if show_solution and q.solution is defined and q.solution }
+\begin{solbox}
+\VAR{q.solution}
+\end{solbox}
+\BLOCK{ endif }
+\BLOCK{ if show_solution and q.grading is defined and q.grading }
+\begin{gradebox}
+\VAR{q.grading}
+\end{gradebox}
+\BLOCK{ endif }
+\BLOCK{ endmacro }
+
+\BLOCK{ macro render_tf_homework(section) }
+\BLOCK{ if section.intro is defined and section.intro }
+\noindent \VAR{section.intro}
+
+\BLOCK{ endif }
+\begin{enumerate}[label=\textbf{\VAR{section.id}\arabic*.}]
+\BLOCK{ for q in section.questions }
+\item \VAR{q.text} \hfill \textbf{T \quad / \quad F}
+\BLOCK{ endfor }
+\end{enumerate}
+\BLOCK{ endmacro }
+
+\BLOCK{ macro render_tf_solutions(section) }
+\begin{center}
+\small
+\begin{tabular}{@{}c c p{11.5cm}@{}}
+\rowcolor{piblue}
+\textcolor{white}{\textbf{\#}} & \textcolor{white}{\textbf{Answer}} & \textcolor{white}{\textbf{Why}} \\
+\BLOCK{ for q in section.questions }
+\BLOCK{ if loop.index is odd }\rowcolor{lightband}
+\BLOCK{ endif }\VAR{q.id} & \textbf{\VAR{ 'True' if q.answer else 'False' }} & \VAR{q.why} \\
+\BLOCK{ endfor }
+\end{tabular}
+\end{center}
+\BLOCK{ endmacro }
+
+\BLOCK{ macro section_disclaimer(section) }
+\BLOCK{ if section.disclaimer is defined and section.disclaimer }
+\begin{tcolorbox}[colback=funbg, colframe=pired, boxrule=1pt, arc=2pt, left=9pt,right=9pt,top=6pt,bottom=6pt]
+\small\color{funtext}
+\VAR{section.disclaimer}
+\end{tcolorbox}
+\BLOCK{ endif }
+\BLOCK{ endmacro }

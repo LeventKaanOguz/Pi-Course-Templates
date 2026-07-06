@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\input{picourse_style.tex}
+\BLOCK{ import "macros.tex.j2" as M }
+
+\newcommand{\foottext}{\VAR{meta.program} \ $\bullet$ \ \VAR{meta.course} \ $\bullet$ \ \VAR{meta.footer_label} --- Solutions \ $\bullet$ \ Page \thepage\ of \pageref{LastPage}}
+
+\begin{document}
+
+\pchheader{\VAR{meta.title} --- Solutions \& Grading Key}{\VAR{meta.subtitle}}{Instructor: \VAR{meta.instructor} \ $\vert$ \ \VAR{meta.program} \ $\vert$ \ \VAR{meta.course}}
+
+\begin{tcolorbox}[colback=lightband, colframe=piblue, boxrule=0.8pt, arc=2pt, left=9pt,right=9pt,top=6pt,bottom=6pt]
+\small
+\VAR{meta.solutions_note}
+\end{tcolorbox}
+
+\begin{center}
+\small
+\begin{tabular}{@{}l l c@{}}
+\rowcolor{piblue}
+\textcolor{white}{\textbf{Section}} & \textcolor{white}{\textbf{Topic}} & \textcolor{white}{\textbf{Max Points}} \\
+\BLOCK{ for s in sections }
+\BLOCK{ if loop.index is even }\rowcolor{lightband}
+\BLOCK{ endif }\VAR{s.id} & \VAR{s.title} & \BLOCK{ if s.graded|default(true) }\VAR{s.subtotal}\BLOCK{ else }\textit{---}\BLOCK{ endif } \\
+\BLOCK{ endfor }
+\textbf{Total} & & \textbf{\VAR{total_points}} \\
+\end{tabular}
+\end{center}
+
+\BLOCK{ for s in sections }
+\pchsection{Section \VAR{s.id} --- \VAR{s.title} \hfill \normalsize (\VAR{s.points_label})}
+
+\BLOCK{ if s.type == "truefalse" }
+\VAR{ M.render_tf_solutions(s) }
+\BLOCK{ if s.grading is defined and s.grading }
+\begin{gradebox}
+\VAR{s.grading}
+\end{gradebox}
+\BLOCK{ endif }
+\BLOCK{ else }
+\BLOCK{ for q in s.questions }
+\VAR{ M.render_question(q, true) }
+\BLOCK{ endfor }
+\BLOCK{ endif }
+
+\BLOCK{ if s.pagebreak_after|default(false) }
+\clearpage
+\BLOCK{ endif }
+\BLOCK{ endfor }
+
+\end{document}

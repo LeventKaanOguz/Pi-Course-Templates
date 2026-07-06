@@ -1,0 +1,247 @@
+meta:
+  program: "Pi Course"
+  course: "Vibrations and Waves"
+  instructor: "Levent Kaan Oğuz"
+  title: "Homework Set 1 --- The Simple Harmonic Oscillator"
+  subtitle: "Undamped SHM: Equation of Motion, General Solution, and Energy"
+  estimated_time: "3 hours"
+  footer_label: "Homework Set 1"
+  instructions: |
+    \textbf{Instructions.} This homework covers only what has been treated in class so far: the
+    equation of motion of the undamped oscillator, its general solution, initial-value problems,
+    and energy conservation. \emph{Damped and forced oscillations are not needed anywhere in this
+    set.} Show all steps in derivations --- a correct final formula with no working shown will not
+    receive full credit. Keep at least 3 significant figures in numerical answers. A hint is
+    provided under each problem that requires one; use it only if you get stuck, since figuring
+    out the right model on your own is half the point.
+  solutions_note: |
+    \textbf{How to use this key.} Full solutions are given for every graded problem, followed by a
+    \textbf{Grading Breakdown} box showing how the point value splits across sub-steps. When
+    grading, award the listed points for correct \emph{method}, even if a downstream numerical
+    slip carries an error forward consistently (``follow-through'' credit) --- only dock the
+    specific step where the actual mistake occurs. Ungraded sections are not graded; discussion
+    answers are provided for completeness only.
+
+sections:
+
+  - id: A
+    title: "True / False"
+    type: truefalse
+    points_each: 2
+    intro: "Circle \\textbf{T} or \\textbf{F}. No justification required for this section."
+    questions:
+      - id: A1
+        text: "The angular frequency $\\omega$ of a mass--spring oscillator depends on the amplitude of the motion."
+        answer: false
+        why: "$\\omega=\\sqrt{k/m}$ depends only on the system's mass and stiffness, never on how far it's pulled back."
+      - id: A2
+        text: "The total mechanical energy of an undamped simple harmonic oscillator stays constant over time."
+        answer: true
+        why: "$E=\\tfrac12kA^2$ is constant in the undamped case --- energy only sloshes between $K$ and $V$."
+      - id: A3
+        text: "The speed of the oscillating mass is greatest as it passes through the equilibrium position $x=0$."
+        answer: true
+        why: "$v(t)=-A\\omega\\sin(\\omega t+\\phi)$ peaks in magnitude exactly when $x=A\\cos(\\cdot)=0$."
+      - id: A4
+        text: "The phase constant $\\phi$ is fixed entirely by the mass $m$ and stiffness $k$ of the system, regardless of how the motion is started."
+        answer: false
+        why: "$\\phi$ is fixed by the initial conditions $(x_0,v_0)$; $m$ and $k$ only fix $\\omega$."
+      - id: A5
+        text: "The acceleration of the mass always points in the \\emph{same} direction as its displacement from equilibrium."
+        answer: false
+        why: "$a=-\\omega^2x$ --- the minus sign means acceleration always points \\emph{opposite} to displacement."
+
+  - id: B
+    title: "Derivations"
+    questions:
+      - id: B1
+        title: "From Hooke's Law to the Equation of Motion"
+        points: 8
+        body: |
+          A mass $m$ is attached to an ideal spring of stiffness $k$ and slides on a frictionless
+          horizontal surface. Let $x$ denote the displacement from the spring's natural length.
+        parts:
+          - "Starting from Hooke's Law and Newton's Second Law, write down the equation of motion for $x(t)$."
+          - "Rewrite it in the standard form $\\ddot x+\\omega^2x=0$, and give $\\omega$ explicitly in terms of $m$ and $k$."
+        hint: "Start from $F_{net}=m\\ddot x$ and substitute the restoring force $F=-kx$. Everything else is algebra."
+        solution: |
+          \textbf{(a)} Newton's Second Law: $F_{net}=m\ddot x$. The spring exerts $F=-kx$. Setting
+          these equal: $-kx=m\ddot x \Rightarrow m\ddot x+kx=0$.\\
+          \textbf{(b)} Dividing by $m$: $\ddot x+\tfrac{k}{m}x=0 \Rightarrow \ddot x+\omega^2x=0$,
+          $\boxed{\omega=\sqrt{k/m}}$.
+        grading: |
+          \textbf{(a) 4 pts:} 2 pts for $F_{net}=m\ddot x = -kx$; 2 pts for $m\ddot x+kx=0$.\\
+          \textbf{(b) 4 pts:} 2 pts for the standard form; 2 pts for $\omega=\sqrt{k/m}$.
+
+      - id: B2
+        title: "General Solution via the Characteristic Equation"
+        points: 12
+        body: "Consider the equation of motion $\\ddot x+\\omega^2x=0$."
+        parts:
+          - "Using the ansatz $x(t)=e^{rt}$, derive the characteristic equation for $r$ and solve for its roots."
+          - "Using Euler's formula, show the two complex exponential solutions combine into the real-valued form $x(t)=\\tilde A\\cos(\\omega t)+\\tilde B\\sin(\\omega t)$."
+          - "Show this can equivalently be written as $x(t)=D\\cos(\\omega t+\\phi)$, and give $D$ and $\\tan\\phi$ in terms of $\\tilde A$ and $\\tilde B$."
+        hint: |
+          For (a), substitute $x=e^{rt}$ into the ODE and divide out $e^{rt}$; you'll get a simple
+          quadratic in $r$ with imaginary roots. For (c), expand $\cos(\omega t+\phi)$ with the
+          angle-addition identity and match coefficients of $\cos\omega t$ and $\sin\omega t$.
+        solution: |
+          \textbf{(a)} $r^2e^{rt}+\omega^2e^{rt}=0 \Rightarrow r^2+\omega^2=0 \Rightarrow r=\pm i\omega$.\\
+          \textbf{(b)} $x(t)=c_1e^{i\omega t}+c_2e^{-i\omega t}$. Euler: $e^{\pm i\theta}=\cos\theta\pm i\sin\theta$,
+          giving $x(t)=(c_1+c_2)\cos\omega t+i(c_1-c_2)\sin\omega t \equiv \tilde A\cos\omega t+\tilde B\sin\omega t$.\\
+          \textbf{(c)} Expanding $D\cos(\omega t+\phi)=D\cos\phi\cos\omega t-D\sin\phi\sin\omega t$ and matching:
+          $\tilde A=D\cos\phi$, $\tilde B=-D\sin\phi \Rightarrow \boxed{D=\sqrt{\tilde A^2+\tilde B^2}}$,
+          $\boxed{\tan\phi=-\tilde B/\tilde A}$.
+        grading: |
+          \textbf{(a) 4 pts}, \textbf{(b) 4 pts}, \textbf{(c) 4 pts} --- 2 pts each for correct setup
+          and correct final result within every sub-part.
+
+      - id: B3
+        title: "Conservation of Energy in SHM"
+        points: 10
+        body: "A mass on a spring moves according to $x(t)=A\\cos(\\omega t+\\phi)$."
+        parts:
+          - "Write down explicit expressions for the kinetic energy $K(t)$ and potential energy $V(t)$."
+          - "Using $k=m\\omega^2$, show that $E(t)=K(t)+V(t)$ is independent of time, and give the resulting constant value of $E$."
+        hint: "Differentiate $x(t)$ to get $v(t)$, plug into $K=\\tfrac12mv^2$ and $V=\\tfrac12kx^2$. The identity $\\sin^2\\theta+\\cos^2\\theta=1$ does the rest."
+        solution: |
+          \textbf{(a)} $K(t)=\tfrac12mA^2\omega^2\sin^2(\omega t+\phi)$, $V(t)=\tfrac12kA^2\cos^2(\omega t+\phi)$.\\
+          \textbf{(b)} With $k=m\omega^2$: $K(t)=\tfrac12kA^2\sin^2(\omega t+\phi)$, so
+          $E=K+V=\tfrac12kA^2[\sin^2+\cos^2]=\boxed{\tfrac12kA^2}$, independent of $t$.
+        grading: |
+          \textbf{(a) 4 pts:} 2 pts each for $K(t)$, $V(t)$.\\
+          \textbf{(b) 6 pts:} 3 pts for substituting $k=m\omega^2$; 3 pts for the final boxed result.
+
+  - id: C
+    title: "Numerical Problems"
+    pagebreak_after: true
+    questions:
+      - id: C1
+        title: "Released from Rest"
+        points: 8
+        body: "A block of mass $m=0.25$ kg is attached to a spring with $k=100$ N/m. It is pulled 4.0 cm from equilibrium and released from rest at $t=0$."
+        parts:
+          - "Find $\\omega$, the period $T$, and the frequency $f$."
+          - "Write the explicit function $x(t)$."
+          - "Find the maximum speed and maximum acceleration reached during the motion."
+        hint: "\"Released from rest\" means $v_0=0$ --- the simplest special case, where $\\phi=0$ directly."
+        solution: |
+          $\omega=\sqrt{100/0.25}=\boxed{20.0\text{ rad/s}}$, $T=2\pi/\omega=\boxed{0.314\text{ s}}$,
+          $f=\boxed{3.18\text{ Hz}}$.\\
+          $v_0=0\Rightarrow\phi=0$: $\boxed{x(t)=0.04\cos(20t)\text{ m}}$.\\
+          $v_{max}=x_0\omega=\boxed{0.800\text{ m/s}}$, $a_{max}=x_0\omega^2=\boxed{16.0\text{ m/s}^2}$.
+        grading: |
+          \textbf{(a) 3 pts} (1 each for $\omega,T,f$). \textbf{(b) 2 pts.} \textbf{(c) 3 pts}
+          (1.5 each for $v_{max}, a_{max}$).
+
+      - id: C2
+        title: "General Initial Conditions"
+        points: 12
+        body: "An oscillator has amplitude $A=0.12$ m and period $T=0.80$ s. At $t=0$ the object is at $x_0=0.060$ m, moving in the \\emph{negative} $x$-direction."
+        parts:
+          - "Find $\\omega$."
+          - "Find the phase constant $\\phi$ (there are two mathematical candidates from $\\cos\\phi$ alone --- use the direction of motion to select the physically correct one)."
+          - "Write the complete expression for $x(t)$."
+        hint: "$x_0=A\\cos\\phi$ has two solutions with the same cosine. Use $v_0=-A\\omega\\sin\\phi$ and the given direction of motion to pick the right one."
+        solution: |
+          $\omega=2\pi/0.80=\boxed{7.85\text{ rad/s}}$.\\
+          $\cos\phi=0.5\Rightarrow\phi=\pm60^\circ$. Need $v_0<0 \Rightarrow \sin\phi>0 \Rightarrow \boxed{\phi=+\pi/3\text{ rad}=60.0^\circ}$.\\
+          $\boxed{x(t)=0.12\cos(7.85\,t+1.047)\text{ m}}$.
+        grading: |
+          \textbf{(a) 3 pts.} \textbf{(b) 6 pts:} 3 pts identifying both candidates, 3 pts correct
+          sign selection with reasoning shown. \textbf{(c) 3 pts.}
+
+      - id: C3
+        title: "Energy Numbers"
+        points: 10
+        body: "A 0.50 kg mass oscillating on a spring has total mechanical energy $E=4.5$ J and amplitude $A=0.30$ m."
+        parts:
+          - "Determine the spring constant $k$."
+          - "Determine the maximum speed of the mass."
+          - "Find the displacement(s) $x$ at which the kinetic and potential energies are exactly equal."
+        hint: "For (c), $K=V$ together with $K+V=E$ immediately gives $V=E/2$ --- no need to know $t$."
+        solution: |
+          $k=2E/A^2=\boxed{100\text{ N/m}}$.\\
+          $v_{max}=\sqrt{2E/m}=\sqrt{18}=\boxed{4.24\text{ m/s}}$.\\
+          $K=V\Rightarrow V=E/2=2.25$ J $\Rightarrow x^2=4.5/k=0.045 \Rightarrow \boxed{x=\pm0.212\text{ m}}$.
+        grading: |
+          \textbf{(a) 3 pts. (b) 3 pts. (c) 4 pts:} 2 pts for setting up $V=E/2$, 2 pts for the
+          correct numeric $x$.
+
+  - id: D
+    title: "Combined Derivation + Numerical"
+    pagebreak_after: true
+    questions:
+      - id: D1
+        title: "Full Initial-Value Problem"
+        points: 15
+        body: "A spring--mass system has $m=0.40$ kg and $k=160$ N/m. At $t=0$ it is at $x_0=5.0$ cm with velocity $v_0=-0.20$ m/s (moving back toward equilibrium)."
+        parts:
+          - "Derive the general formulas for $A$ and $\\phi$ in terms of $x_0$, $v_0$, and $\\omega$ (repeat the general derivation, don't just quote it)."
+          - "Plug in numbers: compute $\\omega$, then $A$ and $\\phi$ for this specific system."
+          - "Find the position $x$ and velocity $v$ at $t=T/4$ (one quarter-period after release)."
+        hint: "For (c): advancing $t$ by $T/4$ advances the phase $\\omega t+\\phi$ by exactly $\\pi/2$ --- substitute that directly instead of recomputing from $t=0$."
+        solution: |
+          \textbf{(a)} $A=\sqrt{x_0^2+(v_0/\omega)^2}$, $\tan\phi=-v_0/(\omega x_0)$ (standard derivation).\\
+          \textbf{(b)} $\omega=\sqrt{160/0.4}=\boxed{20.0\text{ rad/s}}$,
+          $A=\sqrt{0.05^2+0.01^2}=\boxed{0.0510\text{ m}}$, $\tan\phi=0.20\Rightarrow\boxed{\phi=0.197\text{ rad}=11.3^\circ}$.\\
+          \textbf{(c)} Phase advances by $\pi/2$: $x(T/4)=-A\sin\phi=\boxed{-0.0100\text{ m}}$,
+          $v(T/4)=-A\omega\cos\phi=\boxed{-1.00\text{ m/s}}$. Energy check: $E=\tfrac12kA^2=0.208$ J
+          $=K+V$ at $T/4$. \checkmark
+        grading: |
+          \textbf{(a) 5 pts:} full derivation expected. \textbf{(b) 5 pts:} 1/2/2 for
+          $\omega/A/\phi$. \textbf{(c) 5 pts:} 2 pts for the phase-shift shortcut (or a correct
+          brute-force recomputation), 1.5 pts each for $x(T/4)$, $v(T/4)$.
+
+      - id: D2
+        title: "General Energy-Split Formula"
+        points: 15
+        parts:
+          - "For a spring--mass oscillator of amplitude $A$, derive a general formula (in terms of $A$ and $n$) for the position $x$ at which $K=nV$, for any $n>0$."
+          - "Check that your formula reproduces $x=\\pm\\frac{\\sqrt3}{2}A$ for $V=3K$."
+          - "Using your formula, find the exact numerical position (in cm) at which $K=4V$, for $A=10.0$ cm."
+        hint: "Write $K+V=E=\\tfrac12kA^2$ and substitute $K=nV$ to get a single equation in $x^2/A^2$. Check against part (b) before doing part (c)."
+        solution: |
+          \textbf{(a)} $nV+V=E \Rightarrow V=E/(n+1) \Rightarrow \boxed{x=\pm A/\sqrt{n+1}}$.\\
+          \textbf{(b)} $n=1/3$: $x=\pm A/\sqrt{4/3}=\boxed{\pm\tfrac{\sqrt3}{2}A}$ \checkmark.\\
+          \textbf{(c)} $n=4$, $A=10.0$ cm: $x=\pm10.0/\sqrt5=\boxed{\pm4.47\text{ cm}}$.
+        grading: |
+          \textbf{(a) 6 pts:} 2/2/2 for setup, substitution, final formula. \textbf{(b) 3 pts.}
+          \textbf{(c) 6 pts:} 3 pts identifying $n=4$ and applying the formula, 3 pts correct
+          numeric value.
+
+  - id: E
+    title: "For Fun"
+    graded: false
+    disclaimer: |
+      The two problems below are \textbf{well beyond the level of this course} and touch on
+      topics (special relativity, coupled systems) that are not part of the syllabus. They carry
+      \textbf{no points} and will not appear on any exam. They exist purely because they're fun to
+      think about --- give them a try if you're curious, and don't worry at all if you can't fully
+      solve them. Nobody in this course is expected to.
+    questions:
+      - id: E1
+        title: "The Relativistic Spring"
+        body: "Ordinary SHM assumes $F=ma$ with constant $m$. Suppose instead a mass moves fast enough that its momentum must be written relativistically, $p=\\gamma mv$, with $\\gamma=(1-v^2/c^2)^{-1/2}$, while the restoring force is still $F=-kx$."
+        parts:
+          - "Write down the modified equation of motion using $F=dp/dt$ (you do not need to solve it)."
+          - "Purely qualitatively: do you expect the resulting motion to still be a perfect $\\cos(\\omega t+\\phi)$, or should the shape change? Why?"
+        solution: |
+          \textbf{(a)} $\dfrac{d}{dt}\!\left(\dfrac{mv}{\sqrt{1-v^2/c^2}}\right)=-kx$ --- nonlinear in
+          $v$, no longer reducing to $\ddot x+\omega^2x=0$.\\
+          \textbf{(b)} No: near $x=0$ the mass moves fastest, so $\gamma$ (effective inertia) is
+          largest exactly where ordinary SHM is quickest. This distorts the waveform away from a
+          pure cosine, and the period becomes amplitude-dependent (unlike ordinary SHM).
+
+      - id: E2
+        title: "Three Masses on a String of Springs"
+        body: "Picture three identical masses connected in a line by two identical springs (mass -- spring -- mass -- spring -- mass), free to slide on a frictionless track, with the two outer masses \\emph{not} attached to any wall."
+        parts:
+          - "Without doing any calculation, how many independent oscillation patterns (\"normal modes\") do you think a system like this could have?"
+          - "One of those patterns should be a bit strange compared to ordinary SHM --- can you guess what it looks like physically?"
+        solution: |
+          \textbf{(a)} 3 degrees of freedom $\Rightarrow$ up to 3 normal modes.\\
+          \textbf{(b)} One is a zero-frequency mode: all three masses drift together at constant
+          velocity with neither spring ever stretching --- a free rigid-body translation riding
+          along with two genuine vibrational (symmetric/antisymmetric) modes. First glimpse of
+          \emph{coupled oscillators}.
